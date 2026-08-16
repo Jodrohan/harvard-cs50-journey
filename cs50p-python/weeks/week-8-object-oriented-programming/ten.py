@@ -13,3 +13,9 @@ Requirements:
 - perfect_score(cls, student): A class method that returns a new Quiz instance 
   for the given student with the score set directly to 10.
 """
+class Quiz:
+
+    
+    def __init__(self, student):
+        self.student = student
+        self.score = 0
