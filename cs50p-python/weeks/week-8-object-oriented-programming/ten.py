@@ -29,3 +29,5 @@ class Quiz:
         if value < 0 or value > 10:
             raise ValueError("Score must be between 0 and 10")
         self._score = value
+    def award_point(self):
+        self.score += 1
