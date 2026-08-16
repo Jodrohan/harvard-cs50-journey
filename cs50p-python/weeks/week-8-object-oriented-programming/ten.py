@@ -31,3 +31,6 @@ class Quiz:
         self._score = value
     def award_point(self):
         self.score += 1
+        
+    def __str__(self):
+        return f"{self.student} scored {self.score}/10"
