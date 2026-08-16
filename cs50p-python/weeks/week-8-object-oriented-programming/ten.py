@@ -19,3 +19,13 @@ class Quiz:
     def __init__(self, student):
         self.student = student
         self.score = 0
+
+    @property
+    def score(self):
+        return self._score
+
+    @score.setter
+    def score(self, value):
+        if value < 0 or value > 10:
+            raise ValueError("Score must be between 0 and 10")
+        self._score = value
