@@ -31,6 +31,12 @@ class Quiz:
         self._score = value
     def award_point(self):
         self.score += 1
-        
+
     def __str__(self):
         return f"{self.student} scored {self.score}/10"
+        
+    @classmethod
+    def perfect_score(cls, student):
+        quiz = cls(student)
+        quiz.score = 10
+        return quiz
