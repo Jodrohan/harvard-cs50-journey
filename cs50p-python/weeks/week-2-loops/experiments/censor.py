@@ -18,13 +18,15 @@ def main():
     vowels = ["a", "e" , "i" , "o" , "u","A","E","I","O","U"]
 
     p = input("Enter Phrase: ")
-    n = ""
+    
     for i in p:
-        if i in vowels: 
-            n += "*"
+        if i in vowels:
+            print("*", end = "")
+
         else:
-            n+=i
-    print(n)
+            print(i,end = "")
+            
+    print()
     
 
 if __name__ == "__main__":
