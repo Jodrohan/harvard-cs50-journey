@@ -20,3 +20,31 @@ def main():
 if __name__ == "__main__":
     main()
 """
+import random
+import sys
+
+
+def  main():
+
+    try:
+        number_of_sides = sys.argv[1]
+    except IndexError:
+        sys.exit("Error: Missing argument")
+
+
+
+    length = len(sys.argv)
+
+    if length > 2:
+        sys.exit("Error: Too many arguments")
+    else:
+        try:
+            sides = int(number_of_sides)
+        except ValueError:
+            sys.exit()
+        else:
+            roll = random.randint(1,sides)
+            print(f"You rolled a {roll}")
+
+if __name__ == "__main__":
+    main()
