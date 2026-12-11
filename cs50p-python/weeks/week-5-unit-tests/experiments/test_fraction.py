@@ -1,5 +1,4 @@
 import pytest
-
 from fraction import parse_fraction
 
 
