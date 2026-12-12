@@ -16,3 +16,32 @@ Test Cases to pass (in test_calculator.py):
 4. "4/0" -> Raises ZeroDivisionError
 5. "5/4" -> Raises ValueError
 """
+
+import sys
+
+
+def main():
+    fraction = input("Enter (x/y): ")
+    try:
+        result = parse_fraction(fraction)
+        print(result)
+    except ValueError:
+        sys.exit("ValueError: Please enter valid integers where X <= Y.")
+    except ZeroDivisionError:
+        sys.exit("ZeroDivisionError: Cannot divide by zero.")
+
+
+def parse_fraction(fraction):
+    x, y = fraction.split("/")
+    x, y = int(x), int(y)
+
+    if y == 0:
+        raise ZeroDivisionError
+    if x > y:
+        raise ValueError
+
+    return round((x / y) * 100)
+
+
+if __name__ == "__main__":
+    main()
