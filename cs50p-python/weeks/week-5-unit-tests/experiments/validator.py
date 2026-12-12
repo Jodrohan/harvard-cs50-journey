@@ -13,3 +13,31 @@ Constraints:
 - Must return False (never crash) on an empty string.
 
 """
+
+
+def main():
+
+    username = input("Enter Username: ")
+    result = is_valid_username(username)
+    print(result)
+
+
+def is_valid_username(username):
+    length = len(username)
+    if not 4 <= length <= 15:
+        return False
+    if not username[0].isalpha():
+        return False
+    if username.endswith("_"):
+        return False
+    if "__" in username:
+        return False
+    for i in username:
+        if not i.isalnum() and i != "_":
+            return False
+
+    return True
+
+
+if __name__ == "__main__":
+    main()
