@@ -21,13 +21,7 @@ CLI (`main()`):
     - Prompt the user for an IPv4 address.
     - Call `validate_ipv4(ip)` and print `"Valid"` or `"Invalid"`.
 
-Test cases to cover in `test_ip_validator.py`:
-    1. Valid standard and boundary IPs (`0.0.0.0`, `127.0.0.1`, `255.255.255.255`).
-    2. Out-of-range octets (`256.0.0.1`, `192.168.1.999`, `1.2.3.-1`).
-    3. Wrong octet counts (`192.168.1`, `1.2.3.4.5`, `""`).
-    4. Non-numeric input (`cat`, `192.168.a.1`, `1..2.3`).
-    5. Leading zeros (`01.2.3.4`, `192.168.001.1`) and extra text/spaces
-       (`" 127.0.0.1"`, `"IP: 127.0.0.1"`).
+
 """
 
 import re
