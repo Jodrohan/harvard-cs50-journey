@@ -42,3 +42,21 @@ def test_str():
 
     t = Thermostat("Kitchen")
     assert str(t) == "Kitchen: 22C"
+
+
+def test_adjust():
+    t = Thermostat("Kitchen", 30)
+    t.adjust(5)
+    assert t.temp == 35
+    t.adjust(-20)
+    assert t.temp == 15
+
+
+def test_adjust_invalid():
+    t = Thermostat("Kitchen", 35)
+    with pytest.raises(ValueError):
+        t.adjust(10)
+    assert t.temp == 35
+    with pytest.raises(ValueError):
+        t.adjust(-30)
+    assert t.temp == 35
