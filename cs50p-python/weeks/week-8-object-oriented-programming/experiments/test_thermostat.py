@@ -34,3 +34,11 @@ def test_init_invalid():
 
     with pytest.raises(ValueError):
         Thermostat(" ")
+
+
+def test_str():
+    t = Thermostat("Kitchen", 25)
+    assert str(t) == "Kitchen: 25C"
+
+    t = Thermostat("Kitchen")
+    assert str(t) == "Kitchen: 22C"
