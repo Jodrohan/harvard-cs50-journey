@@ -60,3 +60,17 @@ def test_adjust_invalid():
     with pytest.raises(ValueError):
         t.adjust(-30)
     assert t.temp == 35
+
+
+def test_is_comfortable():
+    t = Thermostat("Kitchen", 18)
+    assert t.is_comfortable() is True
+
+    t = Thermostat("Kitchen", 26)
+    assert t.is_comfortable() is False
+
+    t = Thermostat("Kitchen", 25)
+    assert t.is_comfortable() is True
+
+    t = Thermostat("Kitchen", 17)
+    assert t.is_comfortable() is False
