@@ -40,7 +40,12 @@ class Thermostat:
         return f"{self.room}: {self.temp}C"
 
     def adjust(self, delta: int) -> None:
-        pass
+
+        tmp = delta + self.temp
+        if not 10 <= tmp <= 35:
+            raise ValueError("Error: Range is not defined. ")
+
+        self.temp = tmp
 
     def is_comfortable(self) -> bool:
         pass
