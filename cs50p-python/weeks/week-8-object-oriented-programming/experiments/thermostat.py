@@ -37,7 +37,7 @@ class Thermostat:
         self.temp = temp
 
     def __str__(self) -> str:
-        pass
+        return f"{self.room}: {self.temp}C"
 
     def adjust(self, delta: int) -> None:
         pass
