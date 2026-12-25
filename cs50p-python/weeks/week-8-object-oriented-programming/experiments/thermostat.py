@@ -49,11 +49,3 @@ class Thermostat:
 
     def is_comfortable(self) -> bool:
         return 18 <= self.temp <= 25
-
-
-def main():
-    pass
-
-
-if __name__ == "__main__":
-    main()
