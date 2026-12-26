@@ -1,10 +1,10 @@
-import random
-
 class Student:
-    houses = ["Shivalik", "Niligri", "Aravali", "Udaygiri"]
-
     def __init__(self, name, house):
+        if not name:
+            raise ValueError("Missing Name")
+
         self.name = name
+
         self.house = house
 
     def __str__(self):
@@ -26,8 +26,8 @@ class Student:
 
     @house.setter
     def house(self, house):
-        if house not in Student.houses:
-            raise ValueError("Invalid House")
+        if house not in ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherein"]:
+            raise ValueError("Invalid house")
         self._house = house
 
     @classmethod
@@ -36,14 +36,11 @@ class Student:
         house = input("House: ")
         return cls(name, house)
 
-    @staticmethod
-    def generate_id():
-        return random.randint(1000, 9999)
 
 def main():
     student = Student.get()
-    student_id = Student.generate_id()
-    print(f"Student ID {student_id}: {student}")
+    print(student)
+
 
 if __name__ == "__main__":
     main()
